@@ -1,0 +1,154 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portfolio</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">Portfolio</div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+
+            {% if user.is_authenticated %}
+
+            <a href="{% url 'logout' %}">Logout</a>
+
+            {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+
+            <a href="{% url 'signup' %}">Signup</a>
+
+            {% endif %}
+        </div>
+
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero" id="home">
+
+        <h1>Hello, I'm <span>Pranav P Kumar</span></h1>
+
+        <p>Python Django Developer</p>
+
+        <a href="#projects" class="btn">View Projects</a>
+
+    </section>
+
+    <!-- About -->
+
+    <section class="about" id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-content">
+
+            <p>
+                I am a Django developer passionate about creating
+                modern web applications and responsive websites.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Skills -->
+
+    <section class="skills" id="skills">
+
+        <h2 class="section-title">Skills</h2>
+
+        <div class="skill-boxes">
+
+            <div class="skill">Python</div>
+            <div class="skill">Django</div>
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">Bootstrap</div>
+            <div class="skill">JavaScript</div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects -->
+
+    <section class="projects" id="projects">
+
+        <h2 class="section-title">Projects</h2>
+
+        <div class="project-grid">
+
+            {% for project in projects %}
+
+            <div class="project-card">
+
+                <img src="{{ project.image.url }}" alt="">
+
+                <div class="project-info">
+
+                    <h3>{{ project.title }}</h3>
+
+                    <p>{{ project.description }}</p>
+
+                    <div class="project-links">
+
+                        <a href="{{ project.github }}">GitHub</a>
+
+                        <a href="{{ project.demo }}">Live Demo</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">Contact</h2>
+
+        <p>Email: yourname@gmail.com</p>
+
+        <p>Phone: +91 9876543210</p>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>© 2026 My Portfolio | All Rights Reserved</p>
+
+    </footer>
+
+</body>
+
+</html>
